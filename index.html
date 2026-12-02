@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>e-Arsip — Pusat Kendali Surat &amp; Arsip Fisik Pengadaan</title>
+  <meta name="description" content="Pusat kendali surat masuk/keluar, arsip fisik, paket pengadaan, mesin dokumen resmi ber-QR, dan resi thermal." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN + Cybernetic Archive Glass Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-fixed-dim': '#45d6ff',
+            'tertiary-fixed-dim': '#d0bcff',
+            'surface-container-highest': 'var(--surface-container-highest)',
+            'surface': 'var(--surface)',
+            'primary-fixed': '#b5ebff',
+            'error-container': '#93000a',
+            'error': '#ffb4ab',
+            'background': 'var(--bg-base)',
+            'accent-pink': '#F472B6',
+            'on-primary': '#003543',
+            'surface-tint': '#45d6ff',
+            'surface-container-high': 'var(--surface-container-high)',
+            'surface-bright': '#243960',
+            'secondary-container': '#0566d9',
+            'primary': '#a8e8ff',
+            'primary-container': '#19d3ff',
+            'text-primary': 'var(--text-primary)',
+            'on-surface-variant': 'var(--text-secondary)',
+            'status-success': '#22C55E',
+            'surface-container-low': 'var(--surface-container-low)',
+            'border-glass-blue': 'var(--border-blue)',
+            'status-danger': '#EF4444',
+            'status-warning': '#F59E0B',
+            'on-surface': 'var(--text-primary)',
+            'bg-gradient-start': 'var(--bg-start)',
+            'bg-gradient-end': 'var(--bg-end)',
+            'surface-container-lowest': 'var(--surface-lowest)',
+            'tertiary-container': '#ccb7ff',
+            'surface-container': 'var(--surface-container)',
+            'secondary': '#adc6ff',
+            'text-dim': 'var(--text-dim)',
+            'on-primary-container': '#00576b',
+            'text-secondary': 'var(--text-secondary)',
+            'border-glass-cyan': 'var(--border-cyan)',
+            'on-primary-fixed': '#001f28',
+            'surface-glass-elevated': 'var(--glass-elevated)',
+            'surface-glass': 'var(--glass-bg)',
+            'tertiary': '#e5d8ff'
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+  <!-- Root Application Mount -->
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <!-- Toast Stack -->
+  <div id="toast-root" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Modal / Drawer / Overlay Mounts -->
+  <div id="modal-root"></div>
+  <div id="print-root" class="hidden print:block"></div>
+
+  <!-- Third-party Libraries (defer) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
+  <script async defer src="https://accounts.google.com/gsi/client"></script>
+
+  <!-- Core Config & Modules (Strict GAS-PRO-API + Scale Turbo + Doc Engine + Struk Printer) -->
+  <script src="js/config.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/struk-engine.js"></script>
+  <script src="js/struk-printer.js"></script>
+  <script src="js/struk-ui.js"></script>
+  <script src="js/printables.js"></script>
+  <script src="js/views-core.js"></script>
+  <script src="js/views-surat.js"></script>
+  <script src="js/views-paket.js"></script>
+  <script src="js/views-arsip.js"></script>
+  <script src="js/views-admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+/* ============================================================================
+   e-Arsip — Cybernetic Archive Glass Design System (Dark Default + Light)
+   ============================================================================ */
+
+:root,
+html.dark {
+  --bg-base: #001232;
+  --bg-start: #050B1F;
+  --bg-end: #0A1433;
+  --surface: #001232;
+  --surface-lowest: #000d28;
+  --surface-container-low: #011a41;
+  --surface-container: #051e45;
+  --surface-container-high: #132950;
+  --surface-container-highest: #1f345b;
+  --glass-bg: rgba(13, 27, 69, 0.68);
+  --glass-elevated: rgba(20, 38, 90, 0.80);
+  --border-cyan: rgba(25, 211, 255, 0.35);
+  --border-blue: rgba(59, 130, 246, 0.30);
+  --text-primary: #E8EEFF;
+  --text-secondary: #8FA3D1;
+  --text-dim: #647DB8;
+  --divider: rgba(143, 163, 209, 0.16);
+  --card-shadow: 0 8px 32px rgba(0, 14, 42, 0.72), 0 0 18px rgba(25, 211, 255, 0.08);
+  --hover-glow: 0 0 24px rgba(25, 211, 255, 0.25);
+  --input-bg: rgba(1, 26, 65, 0.85);
+}
+
+html.light {
+  --bg-base: #F5F8FF;
+  --bg-start: #F5F8FF;
+  --bg-end: #EBF1FF;
+  --surface: #FFFFFF;
+  --surface-lowest: #E4ECFB;
+  --surface-container-low: #F0F5FF;
+  --surface-container: #FFFFFF;
+  --surface-container-high: #E8F0FE;
+  --surface-container-highest: #DCE7FD;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-elevated: rgba(255, 255, 255, 0.96);
+  --border-cyan: rgba(5, 102, 217, 0.22);
+  --border-blue: rgba(59, 130, 246, 0.20);
+  --text-primary: #0A1433;
+  --text-secondary: #475882;
+  --text-dim: #6C7DA8;
+  --divider: rgba(10, 20, 51, 0.10);
+  --card-shadow: 0 8px 28px rgba(10, 20, 51, 0.08), 0 1px 3px rgba(10, 20, 51, 0.05);
+  --hover-glow: 0 10px 28px rgba(5, 102, 217, 0.16);
+  --input-bg: #F8FAFF;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  color: var(--text-primary);
+  overscroll-behavior-y: none;
+}
+
+h1, h2, h3, .font-display, .kpi-number {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' on, 'zero' on;
+}
+
+/* Glass Cards */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border-cyan);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-panel-blue {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border-blue);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-elevated {
+  background: var(--glass-elevated);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--border-cyan);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--hover-glow);
+}
+
+/* Inputs & Interactive Focus Rings (Accessibility) */
+.glass-input {
+  background: var(--input-bg);
+  border: 1px solid var(--border-blue);
+  color: var(--text-primary);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.glass-input::placeholder {
+  color: var(--text-dim);
+}
+.glass-input:focus {
+  outline: none;
+  border-color: #19D3FF;
+  box-shadow: 0 0 0 2px rgba(25, 211, 255, 0.28);
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #19D3FF;
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.btn-primary-cyber {
+  background: linear-gradient(135deg, #19D3FF 0%, #3B82F6 100%);
+  color: #050B1F;
+  font-weight: 700;
+  border-radius: 12px;
+  min-height: 40px;
+  box-shadow: 0 0 18px rgba(25, 211, 255, 0.35);
+  transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+.btn-primary-cyber:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 24px rgba(25, 211, 255, 0.5);
+}
+.btn-primary-cyber:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary-cyber {
+  background: var(--surface-container-high);
+  border: 1px solid var(--border-cyan);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: 12px;
+  min-height: 40px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-secondary-cyber:hover {
+  border-color: #19D3FF;
+  background: var(--surface-container-highest);
+}
+
+/* Light mode text adjustments for high contrast >= 4.5:1 */
+html.light .text-primary-container {
+  color: #0284C7 !important;
+}
+html.light .bg-primary-container {
+  background-color: #0EA5E9;
+}
+html.light .text-primary-fixed,
+html.light .text-primary-fixed-dim {
+  color: #0369A1 !important;
+}
+html.light .btn-primary-cyber {
+  color: #FFFFFF;
+}
+
+/* Custom thin scrollbars */
+.cyber-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cyber-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cyber-scroll::-webkit-scrollbar-thumb {
+  background: rgba(25, 211, 255, 0.25);
+  border-radius: 9999px;
+}
+.cyber-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(25, 211, 255, 0.45);
+}
+
+/* Skeleton Shimmer */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(25, 211, 255, 0.05) 25%, rgba(25, 211, 255, 0.14) 50%, rgba(25, 211, 255, 0.05) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Thermal Receipt Paper Preview */
+.thermal-paper {
+  background: #FFFFFF;
+  color: #111827;
+  font-family: 'Courier New', Courier, monospace;
+  line-height: 1.35;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+.thermal-58 {
+  width: 248px;
+  font-size: 11px;
+}
+.thermal-80 {
+  width: 340px;
+  font-size: 12px;
+}
+
+/* Print Layout Isolation */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  #app, #toast-root, #modal-root {
+    display: none !important;
+  }
+  #print-root {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .print-page-a4 {
+    width: 100%;
+    padding: 12mm;
+    color: #000;
+    background: #fff;
+  }
+  .print-page-a5 {
+    width: 148mm;
+    min-height: 200mm;
+    padding: 10mm;
+    margin: 0 auto;
+    color: #000;
+    background: #fff;
+  }
+  .print-thermal {
+    margin: 0 auto;
+    box-shadow: none !important;
+  }
+}
